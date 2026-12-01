@@ -55,3 +55,27 @@ def moment_of_inertia_series(prob: np.ndarray, positions: np.ndarray) -> np.ndar
             f"prob's last axis {prob.shape[-1:]} must match positions {positions.shape}"
         )
     return prob @ positions**2
+
+
+def edge_to_center_ratio(
+    prob: np.ndarray, positions: np.ndarray, front: float,
+    edge: tuple[float, float] = (0.5, 1.0), center: float = 0.25,
+) -> np.ndarray:
+    r"""Mean P(x) over ``edge[0] <= |x|/front <= edge[1]`` divided by mean P(x) over ``|x|/front <= center``.
+
+    A reproducible stand-in for the visual "flattens out" criterion of
+    CLAUDE.md Sec. 2.4 -- our choice, not a Paper A observable: > 1 two-peak,
+    ~ 1 flat, < 1 central dome. ``front`` is the ballistic front, ``t cos(theta_0)``
+    for the pure walk. Works on any stack whose last axis is the lattice.
+    """
+    prob = np.asarray(prob, dtype=np.float64)
+    u = np.abs(np.asarray(positions, dtype=np.float64)) / front
+    if prob.shape[-1] != u.shape[-1] or u.ndim != 1:
+        raise ValueError(
+            f"prob's last axis {prob.shape[-1:]} must match positions {u.shape}"
+        )
+    in_edge = (u >= edge[0]) & (u <= edge[1])
+    in_center = u <= center
+    if not in_edge.any() or not in_center.any():
+        raise ValueError("lattice too small for the edge or center band")
+    return prob[..., in_edge].mean(axis=-1) / prob[..., in_center].mean(axis=-1)

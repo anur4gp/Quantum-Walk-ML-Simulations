@@ -10,6 +10,114 @@ Newest session at the top.
 
 ---
 
+## 2026-10-22 (later) — full audit of the classifier pipeline, nothing fixed yet
+
+Paper A is now readable (macOS PDFKit via `swift`; no PDF tools are installed).
+Its text and Figs. 1, 4, 5, 6 were checked against our pipeline.
+
+### Clean (checked, no problem found)
+
+- Walk: the coin matrix, a fair θ0 ± Δθ choice once per step for the whole
+  lattice, coin then translate. All of it matches Paper A Sec. II word for word.
+  181 tests pass.
+- Our flatness value (0.0525 at t_f = 499, 0.0375 at 999) matches Paper A's
+  Fig. 6(a) Human points (≈ 0.05 at 490, ≈ 0.04 at 1000), so the simulator
+  agrees with their manual reading. Their Fig. 1(b) example (0.035 at N = 490)
+  matches our walks at ≈ 0.05 instead; it looks illustrative, not their
+  per-size reading.
+- Data: labels match the windows, classes are 1500/1500, no duplicate seeds,
+  no overlap between training and probe seeds, every row sums to 1.
+- Classifier construction matches the spec. Architecture and normalization
+  variants do not change the behaviour below (`scripts/audit_classifier_variants.py`,
+  `notes/audit_classifier_variants.json`).
+
+### Problems found (ranked)
+
+1. **The classifiers' criterion drifts with N.** Relative to the flatness
+   value, the MLP crosses 0.5 at ≈ 0.8× at t = 29 and ≈ 1.9× at t = 999; the
+   SVM at ≈ 0.5× and ≈ 1.1× (`figures/audit_pdeloc_rescaled.png`). A ~2× drift
+   over a 33× range of t costs ~0.2 in α, which is the gap we see. It persists
+   for every MLP seed, hidden-layer size and normalization setting, so it is
+   not a construction bug. Likely cause (inference, untested): the training
+   windows are fixed in absolute Δθ while the transition moves ~ t^-0.5. At
+   t = 29 the localized window is 2× the transition; at t = 999 it is 12×.
+   Paper A's Fig. 4(b) (N = 100: P(deloc) = 1 up to Δθ ≈ 0.1, crossing at
+   0.205) suggests their windows were not the same as ours.
+2. **The size range is not Paper A's.** Their fits use dense t ≈ 75–1000
+   (≈ 100+ sizes); ours uses 16 sizes from t = 29. Refit over t = 75–500, the
+   MLP's α is **0.06–0.08**: the 0.21–0.23 rests on t = 29–59.
+3. **Single-seed noise is large.** The MLP's random_state alone moves
+   Δθ_c by ±15–20%; the SVM's moves it from 0.07 to 0.04 at N = 400. One seed
+   per size means the quoted α errors are too small.
+4. **Outputs are saturated.** 95–100% of per-walk outputs are < 0.05 or
+   > 0.95, so mean P(deloc) over 10 probe walks is a 10-vote count. The SVM's
+   "maximal confusion" at N = 300–800 sits at a step that misses 0.5 by
+   0.1–0.2. Paper A's Fig. 4(b) SVM curve is gradual.
+
+Nothing changed in `src/`; the next step is the user's call on which of these to address.
+
+---
+
+## 2026-10-22 — wider delocalized window, flatness estimate, CNN playground
+
+### Delocalized window [0, 0.01] -> [0, 0.03]
+
+`scripts/scan_delocalized_window.py` (scan seed 2, 10 walks per point) walks the
+upper end u up from 0.01 in 0.005 steps at every lattice. N = 1000 is the binding
+size: two-peaked through 0.03, flat at 0.035–0.04, central dome from 0.045.
+The window stops three steps short: **[0, 0.03]**. Figure:
+`figures/delocalized_window_scan.png`, ratios in `notes/delocalized_window_scan.json`.
+
+Re-run of `plot_critical_vs_time.py` (MLP and SVM, 1800 samples, seed 0, probe
+seed 1, loc window unchanged [0.42, 0.50]). New outputs carry a `_deloc0.03`
+suffix; the [0, 0.01] files are untouched.
+
+| | α, [0, 0.01] | α, [0, 0.03] |
+|---|---|---|
+| MLP | 0.23 ± 0.03 | 0.21 ± 0.03 |
+| SVM | 0.33 ± 0.06 | 0.28 ± 0.04 |
+| Flatness estimate (no classifier) | — | 0.497 ± 0.005 |
+
+- **The window was not the MLP's problem.** Its Δθ_c moved by at most one or two
+  grid steps at every N, and the walks at its Δθ_c for N ≥ 500 are still central
+  domes (`figures/mlp_critical_walks_deloc0.03.png`). It scores the flat walks
+  at P(deloc) = 1.00, so it is detecting "dome present", not "two peaks gone".
+- **The SVM moved toward the transition at large N.** For N ≥ 500 it reads
+  0.040–0.0425, against 0.0375–0.0525 from flatness, and its walks there are
+  flat (`figures/svm_critical_walks_deloc0.03.png`).
+
+### Flatness estimate ("my pick" of the transition)
+
+`qw.observables.edge_to_center_ratio`: mean P(x) over 0.5 ≤ |x|/(t_f cos θ0) ≤ 1
+divided by mean P(x) over |x|/(t_f cos θ0) ≤ 0.25, on the realization-mean of
+the probe walks. Δθ_flat = the first grid point after which the ratio stays ≤ 1.
+It is computed on the same probe walks as the classifiers (field
+`delta_theta_flat` in the results JSON). The walks it selects look flat by eye
+for N ≥ 100 (`figures/mlp_critical_walks_deloc0.03_flat.png`); N = 30 is too
+small to call. **This is our criterion, not Paper A's.** It is a flatness
+reading like IPR, and it lands next to IPR (0.46) rather than Human (0.32).
+Paper A's N = 490 example calls 0.035 critical; flatness gives 0.0525 at
+t_f = 499. So Paper A's eye calls the transition earlier, while the edge peaks
+are still visible.
+
+### CNN
+
+`src/models/cnn.py`, Keras, Classifier contract, tests in `tests/test_cnn.py`.
+Widths: `top_down_filters` (Paper A: 2N+1 then halve) or `bottom_up_filters`
+(start from the 2-node output and climb a geometric / linear / power / custom
+ladder to `top`, the RUSIS `np.geomspace(t_min, t_max, M)` idea). Playground:
+`scripts/train_cnn.py` (edit `CNN_CONFIG`; `--compare --probe`). Our choices,
+not Paper A's: ReLU, no pooling, Adam 1e-3, batch 32, dropout 0.5 after every
+conv layer and 0.2 before the dense layer.
+
+N = 100, `--compare --probe`, new window: every layering has test accuracy 1.0;
+Δθ_c is 0.1525 top-down (200,100,50,25; 89k params) vs 0.14–0.1525 for the
+bottom-up ladders (3.7k–69k params). Flatness gives 0.12.
+
+Suite: 181 passed.
+
+---
+
 ## 2026-09-22 — comment diet across the codebase
 
 No behaviour changed. Docstrings and comments were cut back to one or two

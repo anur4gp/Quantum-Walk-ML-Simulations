@@ -76,3 +76,17 @@ def test_normalize_pmax_leaves_an_all_zero_row_alone() -> None:
     out = normalize_pmax(np.zeros((2, 5)))
     assert np.all(np.isfinite(out))
     assert np.all(out == 0.0)
+
+
+def test_edge_to_center_ratio_orders_two_peak_flat_and_dome() -> None:
+    """> 1 for a two-peak walk, 1 for a flat line, < 1 for a central dome."""
+    x = np.arange(-100.0, 101.0)
+    flat = np.ones_like(x)
+    dome = np.exp(-(x / 20.0) ** 2)
+    assert obs.edge_to_center_ratio(flat, x, 100.0) == pytest.approx(1.0)
+    assert obs.edge_to_center_ratio(dome, x, 100.0) < 1.0
+
+    r = run_walk(100, "pure", parity="even")
+    p = obs.probability(r.psi_plus, r.psi_minus)
+    from qw.walk import lattice_positions
+    assert obs.edge_to_center_ratio(p, lattice_positions(100, "even"), 99 * np.cos(np.pi / 6)) > 1.0

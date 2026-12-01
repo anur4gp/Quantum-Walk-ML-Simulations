@@ -10,15 +10,16 @@ def first_below_half(axis: np.ndarray, p_deloc: np.ndarray) -> float | None:
     return None if below.size == 0 else float(axis[below[0]])
 
 
-def sustained_below_half(axis: np.ndarray, p_deloc: np.ndarray) -> float | None:
-    """First point below 0.5 that the curve never comes back up from.
+def sustained_below_half(axis: np.ndarray, p_deloc: np.ndarray,
+                         threshold: float = 0.5) -> float | None:
+    """First point below ``threshold`` (0.5 by default) that the curve never comes back up from.
 
     Not the Sec. 7.4 rule -- a robustness check on it, since with finitely many
     realisations P(deloc) can dip below 0.5 once before the transition proper.
     Quote the two together when they disagree.
     """
     axis, p = _check(axis, p_deloc)
-    above = np.flatnonzero(p >= 0.5)
+    above = np.flatnonzero(p >= threshold)
     if above.size == 0:
         return float(axis[0])
     last_above = int(above[-1])

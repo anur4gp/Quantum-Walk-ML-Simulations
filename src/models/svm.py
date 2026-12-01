@@ -77,5 +77,10 @@ class SVMClassifier:
         return np.asarray(self._model.coef_).ravel()
 
     @property
+    def n_iter(self) -> int:
+        """Epochs SGD actually ran."""
+        return int(self._model.n_iter_)
+
+    @property
     def intercept(self) -> float:
         return float(np.asarray(self._model.intercept_).ravel()[0])
