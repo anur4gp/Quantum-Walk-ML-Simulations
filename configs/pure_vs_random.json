@@ -1,5 +1,5 @@
 {
-  "_about": "Reproduces figures/Randoms_vs__Control.png. Run: python scripts/plot_channels.py configs/pure_vs_random.json",
+  "_about": "Reproduces figures/01_walk_simulations/Randoms_vs__Control.png. Run: python scripts/plot_channels.py configs/pure_vs_random.json",
   "n": 300,
   "parity": "odd",
   "n_steps": 300,

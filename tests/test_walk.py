@@ -64,7 +64,7 @@ def test_n_steps_beyond_the_cap_is_rejected() -> None:
 
 
 def test_hadamard_walk_has_two_symmetric_ballistic_peaks() -> None:
-    """N = 300, theta = pi/4: peaks at x ~ +-N/sqrt(2), as in figures/Spin_probabilities.png."""
+    """N = 300, theta = pi/4: peaks at x ~ +-N/sqrt(2), as in figures/01_walk_simulations/Spin_probabilities.png."""
     n = 300
     r = run_walk(n, "pure", theta_0=np.pi / 4)
     p = obs.probability(r.psi_plus, r.psi_minus)

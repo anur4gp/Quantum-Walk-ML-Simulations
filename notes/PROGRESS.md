@@ -10,6 +10,85 @@ Newest session at the top.
 
 ---
 
+## 2026-12-02 — fixes tested: exact SVM, regularised MLP
+
+Details: `diagnostics/2026-12-02_solutions/README.md`, figure `e4_summary.png`.
+Production code unchanged (proposals only).
+
+- **Exact SVM** (Paper A's modified-Huber + L2 objective solved to its minimum
+  with L-BFGS, no seed): production windows give **α = 0.354 ± 0.010** (Paper A
+  SVM 0.36 ± 0.04). Production SGD sat 200–3000× above the optimum.
+- **MLP with L2 = 0.1** (Paper A 1e-3): seed-independent (0.4 % spread), α =
+  **0.352 ± 0.009** on 40 bins, 0.369 raw. It agrees with the exact SVM.
+- Fixed-window choices move α within 0.31–0.38 for both. Windows shrinking with
+  t push it to 0.42–0.49. **Correction to 12-01:** the converged-SGD SVM's
+  "window independence" was an SGD artefact.
+- Interpolated crossing and 30 probe walks: ≤ 0.01 change (keep the
+  interpolation; it removes the max_confusion tie hazard).
+- Paper A Fig. 4(b)'s N = 100 crossing (0.205) is reproduced only with a deloc
+  window reaching ~0.15, past the transition; with deloc ≤ 0.06 we get
+  0.128–0.139 whatever the loc window.
+
+---
+
+## 2026-12-01 — meeting-note diagnostics (zeros, raw realizations) + figures reorganised
+
+Full write-up, scripts and every intermediate plot:
+`diagnostics/2026-12-01_zeros_and_pipeline/README.md`. Nothing in `src/qw`,
+`src/models`, `src/data` or `src/analysis` changed; production numbers are
+untouched.
+
+### Meeting notes
+
+- **Zeros / even-odd switching.** Real on Paper A's odd lattice (half the
+  sites exactly 0, the half flips with t parity). Our even lattice has no
+  parity zeros: it is two decoupled copies of the walk, so neighbouring sites
+  come in identical pairs. Dropping one copy (= Paper A's odd-lattice input)
+  does not change α. Zeros only hurt when amplified: log inputs wreck both
+  classifiers.
+- **"SVM pays attention to zeros in the 2-peak dist."** What it actually keys
+  on at small N is fine interference detail: the fine-scale part of its
+  weights carries ~40 % of the walk-to-walk score variance and drags Δθ_c
+  from 0.155 to 0.0925 at N = 30.
+- **Raw realizations / plotting the mean.** Production already classifies raw
+  walks; the critical-walk figures show the mean P(x), which the classifier
+  never saw. Outputs are 91–99.9 % saturated, so P(deloc) is a 10-vote count.
+- **Fixed number of points, keep shape not details.** 40 equal bins in x/N:
+  MLP α 0.20 ± 0.02 → **0.27 ± 0.02** (3 seeds), monotone, half the seed
+  scatter. 20 bins gives 0.24, so the bin count is a knob.
+
+### Found beyond the notes
+
+1. **SVM SGD stops at epoch 7** (tol 1e-3, separable data). α per
+   random_state: 0.28, 0.37, 0.11, 0.17, 0.18. Run to convergence:
+   **0.47 ± 0.05 raw, 0.42 ± 0.02 bin40**. All SVM α quoted before today are
+   single seeds of an unconverged fit.
+2. **Localized training class is diffusive** (width 1.7·√t_f; 0.32 t_f at
+   N = 30, 0.056 t_f at N = 1000) while the delocalized class is ballistic.
+   Mechanism for the audit's criterion drift: at N = 1000 the MLP is 50/50 on
+   obvious domes of half-width 0.5 t_f.
+3. `max_confusion` silently returns grid[0] when outputs are all 0/1 (latent
+   in production; would fire with one walk per Δθ).
+4. **Window-scaling test** (windows ∝ (t_f/29)^−β, β = 0, 0.3, 0.5): the MLP's
+   α follows the windows (raw 0.21 → 0.33, bin40 0.28 → 0.41). The converged
+   SVM's does not: **0.44–0.45** at every valid β, lying on the flatness curve
+   at small N. (Superseded 12-02: solved exactly the SVM is window-dependent.) So the converged linear SVM gives a window-independent
+   α ≈ 0.44 (near Paper A IPR 0.46, our flatness 0.50); the MLP number is
+   a function of the window choice. Fix choices are open for the user and
+   Dr. Chien.
+
+### Figures folder
+
+Split into `01_walk_simulations/` … `06_training_windows_and_audit/` with
+`git mv`; index in `figures/README.md`. `save_figure` now routes by file-name
+prefix (`FIGURE_SECTIONS` in `src/plotting/style.py`), so every script still
+saves to the right place without edits; unknown names land in `figures/`.
+Path references updated in `style.py`, `tests/test_walk.py`,
+`configs/pure_vs_random.json`, `notes/MLP notes.md`. Entries below this one
+cite the old flat paths (same file names). Suite: 181 passed.
+
+---
+
 ## 2026-10-22 (later) — full audit of the classifier pipeline, nothing fixed yet
 
 Paper A is now readable (macOS PDFKit via `swift`; no PDF tools are installed).

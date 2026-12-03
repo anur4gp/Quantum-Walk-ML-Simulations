@@ -1,0 +1,26 @@
+{
+ "raw": {
+  "alpha_per_seed": [
+   0.212,
+   0.178,
+   0.22
+  ],
+  "alpha_mean_sd": [
+   0.203,
+   0.018
+  ],
+  "median_rel_seed_spread_dc": 0.095
+ },
+ "bin40": {
+  "alpha_per_seed": [
+   0.283,
+   0.272,
+   0.244
+  ],
+  "alpha_mean_sd": [
+   0.267,
+   0.016
+  ],
+  "median_rel_seed_spread_dc": 0.047
+ }
+}

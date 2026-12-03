@@ -20,7 +20,7 @@ it goes from "spread out" to "stuck in the middle."
   - The model needs 7 steps before it can tell the classes apart. The other two channels need 2.
   - Its answer flips back and forth over time instead of settling.
 
-Results: [figures/mlp_evolution_summary.png](../figures/mlp_evolution_summary.png) (show this one first) · numbers in [notes/mlp_evolution_results.json](mlp_evolution_results.json)
+Results: [figures/03_mlp_evolution/mlp_evolution_summary.png](../figures/03_mlp_evolution/mlp_evolution_summary.png) (show this one first) · numbers in [notes/mlp_evolution_results.json](mlp_evolution_results.json)
 
 ## How to read the summary figure
 Four panels, same colors throughout: **red dashed = Jittered** (discrete coin), **green dotted = Uniform Jittered** (continuous coin), **purple dash-dot = Random Transform** (random translation). All at N = 80, seed 0.

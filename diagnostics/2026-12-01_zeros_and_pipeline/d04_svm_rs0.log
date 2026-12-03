@@ -1,0 +1,228 @@
+N=   30 svm:raw          dc=0.0925  flat=0.215  acc=1.000  0.0s
+N=   30 svm:sublattice   dc=0.125  flat=0.215  acc=1.000  0.0s
+N=   30 svm:smooth       dc=0.065  flat=0.215  acc=1.000  0.0s
+N=   30 svm:bin20        dc=0.13  flat=0.215  acc=1.000  0.0s
+N=   30 svm:bin40        dc=0.1125  flat=0.215  acc=1.000  0.0s
+N=   30 svm:lograw       dc=0.18  flat=0.215  acc=1.000  0.0s
+N=   30 svm:logbin40     dc=0.2075  flat=0.215  acc=1.000  0.0s
+N=   30 svm:avg10        dc=0.1025  flat=0.215  acc=1.000  0.0s
+N=   40 svm:raw          dc=0.1025  flat=0.195  acc=1.000  0.0s
+N=   40 svm:sublattice   dc=0.1475  flat=0.195  acc=1.000  0.0s
+N=   40 svm:smooth       dc=0.0625  flat=0.195  acc=1.000  0.0s
+N=   40 svm:bin20        dc=0.135  flat=0.195  acc=1.000  0.0s
+N=   40 svm:bin40        dc=0.1325  flat=0.195  acc=1.000  0.0s
+N=   40 svm:lograw       dc=0.13  flat=0.195  acc=1.000  0.0s
+N=   40 svm:logbin40     dc=0.1675  flat=0.195  acc=1.000  0.0s
+N=   40 svm:avg10        dc=0.1025  flat=0.195  acc=1.000  0.0s
+N=   50 svm:raw          dc=0.09  flat=0.16  acc=1.000  0.0s
+N=   50 svm:sublattice   dc=0.09  flat=0.16  acc=1.000  0.0s
+N=   50 svm:smooth       dc=0.065  flat=0.16  acc=1.000  0.0s
+N=   50 svm:bin20        dc=0.1025  flat=0.16  acc=1.000  0.0s
+N=   50 svm:bin40        dc=0.085  flat=0.16  acc=1.000  0.0s
+N=   50 svm:lograw       dc=0.1825  flat=0.16  acc=1.000  0.0s
+N=   50 svm:logbin40     dc=0.1375  flat=0.16  acc=1.000  0.0s
+N=   50 svm:avg10        dc=0.08  flat=0.16  acc=1.000  0.0s
+N=   60 svm:raw          dc=0.0925  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:sublattice   dc=0.0725  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:smooth       dc=0.05  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:bin20        dc=0.0825  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:bin40        dc=0.07  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:lograw       dc=0.19  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:logbin40     dc=0.1425  flat=0.1525  acc=1.000  0.0s
+N=   60 svm:avg10        dc=0.0825  flat=0.1525  acc=1.000  0.0s
+N=   80 svm:raw          dc=0.0875  flat=0.13  acc=1.000  0.0s
+N=   80 svm:sublattice   dc=0.075  flat=0.13  acc=1.000  0.0s
+N=   80 svm:smooth       dc=0.045  flat=0.13  acc=1.000  0.0s
+N=   80 svm:bin20        dc=0.0775  flat=0.13  acc=1.000  0.0s
+N=   80 svm:bin40        dc=0.0925  flat=0.13  acc=1.000  0.0s
+N=   80 svm:lograw       dc=0.27  flat=0.13  acc=1.000  0.0s
+N=   80 svm:logbin40     dc=0.24  flat=0.13  acc=1.000  0.0s
+N=   80 svm:avg10        dc=0.0825  flat=0.13  acc=1.000  0.0s
+N=  100 svm:raw          dc=0.1025  flat=0.12  acc=1.000  0.0s
+N=  100 svm:sublattice   dc=0.1075  flat=0.12  acc=1.000  0.0s
+N=  100 svm:smooth       dc=0.05  flat=0.12  acc=1.000  0.0s
+N=  100 svm:bin20        dc=0.0875  flat=0.12  acc=1.000  0.0s
+N=  100 svm:bin40        dc=0.085  flat=0.12  acc=1.000  0.0s
+N=  100 svm:lograw       dc=0.285  flat=0.12  acc=1.000  0.0s
+N=  100 svm:logbin40     dc=0.1375  flat=0.12  acc=1.000  0.0s
+N=  100 svm:avg10        dc=0.105  flat=0.12  acc=1.000  0.0s
+N=  120 svm:raw          dc=0.0725  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:sublattice   dc=0.0975  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:smooth       dc=0.05  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:bin20        dc=0.09  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:bin40        dc=0.0775  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:lograw       dc=0.29  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:logbin40     dc=0.1525  flat=0.1075  acc=1.000  0.0s
+N=  120 svm:avg10        dc=0.0725  flat=0.1075  acc=1.000  0.0s
+N=  150 svm:raw          dc=0.0575  flat=0.095  acc=1.000  0.0s
+N=  150 svm:sublattice   dc=0.0825  flat=0.095  acc=1.000  0.0s
+N=  150 svm:smooth       dc=0.0425  flat=0.095  acc=1.000  0.0s
+N=  150 svm:bin20        dc=0.07  flat=0.095  acc=1.000  0.0s
+N=  150 svm:bin40        dc=0.09  flat=0.095  acc=1.000  0.0s
+N=  150 svm:lograw       dc=0.3  flat=0.095  acc=1.000  0.0s
+N=  150 svm:logbin40     dc=0.225  flat=0.095  acc=1.000  0.0s
+N=  150 svm:avg10        dc=0.05  flat=0.095  acc=1.000  0.0s
+N=  200 svm:raw          dc=0.0725  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:sublattice   dc=0.06  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:smooth       dc=0.055  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:bin20        dc=0.08  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:bin40        dc=0.08  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:lograw       dc=0.1125  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:logbin40     dc=0.0975  flat=0.0825  acc=1.000  0.0s
+N=  200 svm:avg10        dc=0.0725  flat=0.0825  acc=1.000  0.0s
+N=  250 svm:raw          dc=0.0475  flat=0.075  acc=1.000  0.0s
+N=  250 svm:sublattice   dc=0.075  flat=0.075  acc=1.000  0.0s
+N=  250 svm:smooth       dc=0.055  flat=0.075  acc=1.000  0.0s
+N=  250 svm:bin20        dc=0.0775  flat=0.075  acc=1.000  0.0s
+N=  250 svm:bin40        dc=0.06  flat=0.075  acc=1.000  0.0s
+N=  250 svm:lograw       dc=0.11  flat=0.075  acc=1.000  0.0s
+N=  250 svm:logbin40     dc=0.105  flat=0.075  acc=1.000  0.0s
+N=  250 svm:avg10        dc=0.0475  flat=0.075  acc=1.000  0.0s
+N=  300 svm:raw          dc=0.0775  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:sublattice   dc=0.06  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:smooth       dc=0.065  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:bin20        dc=0.075  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:bin40        dc=0.07  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:lograw       dc=0.0975  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:logbin40     dc=0.095  flat=0.0675  acc=1.000  0.0s
+N=  300 svm:avg10        dc=0.0  flat=0.0675  acc=1.000  0.0s
+N=  400 svm:raw          dc=0.07  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:sublattice   dc=0.07  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:smooth       dc=0.0575  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:bin20        dc=0.065  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:bin40        dc=0.065  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:lograw       dc=0.095  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:logbin40     dc=0.175  flat=0.0575  acc=1.000  0.0s
+N=  400 svm:avg10        dc=0.0  flat=0.0575  acc=1.000  0.0s
+N=  500 svm:raw          dc=0.0425  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:sublattice   dc=0.0625  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:smooth       dc=0.055  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:bin20        dc=0.06  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:bin40        dc=0.0575  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:lograw       dc=0.2125  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:logbin40     dc=0.17  flat=0.0525  acc=1.000  0.0s
+N=  500 svm:avg10        dc=0.04  flat=0.0525  acc=1.000  0.0s
+N=  600 svm:raw          dc=0.04  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:sublattice   dc=0.0525  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:smooth       dc=0.0525  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:bin20        dc=0.0575  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:bin40        dc=0.0575  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:lograw       dc=0.195  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:logbin40     dc=0.085  flat=0.0475  acc=1.000  0.0s
+N=  600 svm:avg10        dc=0.0  flat=0.0475  acc=1.000  0.0s
+N=  800 svm:raw          dc=0.04  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:sublattice   dc=0.0475  flat=0.0425  acc=1.000  0.0s
+N=  800 svm:smooth       dc=0.055  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:bin20        dc=0.05  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:bin40        dc=0.0475  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:lograw       dc=0.1775  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:logbin40     dc=0.0925  flat=0.0425  acc=1.000  0.1s
+N=  800 svm:avg10        dc=0.0  flat=0.0425  acc=1.000  0.0s
+N= 1000 svm:raw          dc=0.0425  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:sublattice   dc=0.05  flat=0.0375  acc=1.000  0.0s
+N= 1000 svm:smooth       dc=0.055  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:bin20        dc=0.045  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:bin40        dc=0.0475  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:lograw       dc=0.1575  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:logbin40     dc=0.085  flat=0.0375  acc=1.000  0.1s
+N= 1000 svm:avg10        dc=0.0  flat=0.0375  acc=1.000  0.1s
+{
+ "svm:raw": {
+  "alpha_all": [
+   0.275,
+   0.042
+  ],
+  "alpha_tf>=75": [
+   0.326,
+   0.072
+  ],
+  "n_sizes": 16
+ },
+ "svm:sublattice": {
+  "alpha_all": [
+   0.253,
+   0.04
+  ],
+  "alpha_tf>=75": [
+   0.261,
+   0.051
+  ],
+  "n_sizes": 16
+ },
+ "svm:smooth": {
+  "alpha_all": [
+   0.013,
+   0.03
+  ],
+  "alpha_tf>=75": [
+   -0.076,
+   0.035
+  ],
+  "n_sizes": 16
+ },
+ "svm:bin20": {
+  "alpha_all": [
+   0.255,
+   0.026
+  ],
+  "alpha_tf>=75": [
+   0.235,
+   0.035
+  ],
+  "n_sizes": 16
+ },
+ "svm:bin40": {
+  "alpha_all": [
+   0.231,
+   0.031
+  ],
+  "alpha_tf>=75": [
+   0.263,
+   0.029
+  ],
+  "n_sizes": 16
+ },
+ "svm:lograw": {
+  "alpha_all": [
+   0.082,
+   0.091
+  ],
+  "alpha_tf>=75": [
+   0.234,
+   0.15
+  ],
+  "n_sizes": 16
+ },
+ "svm:logbin40": {
+  "alpha_all": [
+   0.194,
+   0.066
+  ],
+  "alpha_tf>=75": [
+   0.282,
+   0.111
+  ],
+  "n_sizes": 16
+ },
+ "svm:avg10": {
+  "alpha_all": [
+   0.329,
+   0.067
+  ],
+  "alpha_tf>=75": [
+   0.457,
+   0.137
+  ],
+  "n_sizes": 11
+ },
+ "flatness": {
+  "alpha_all": [
+   0.497,
+   0.005
+  ],
+  "alpha_tf>=75": [
+   0.496,
+   0.005
+  ]
+ }
+}

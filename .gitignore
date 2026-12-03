@@ -14,3 +14,6 @@ data/*.npz
 
 # macOS
 .DS_Store
+
+# Diagnostic caches (regenerable by the scripts beside them)
+diagnostics/**/cache/

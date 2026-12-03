@@ -1,0 +1,66 @@
+N=   30 mlp:raw          dc=0.1525  flat=0.215  acc=1.000  0.3s
+N=   30 mlp:bin40        dc=0.16  flat=0.215  acc=1.000  0.3s
+N=   40 mlp:raw          dc=0.155  flat=0.195  acc=1.000  0.3s
+N=   40 mlp:bin40        dc=0.165  flat=0.195  acc=1.000  0.3s
+N=   50 mlp:raw          dc=0.145  flat=0.16  acc=1.000  0.3s
+N=   50 mlp:bin40        dc=0.1525  flat=0.16  acc=1.000  0.3s
+N=   60 mlp:raw          dc=0.135  flat=0.1525  acc=1.000  0.3s
+N=   60 mlp:bin40        dc=0.1475  flat=0.1525  acc=1.000  0.3s
+N=   80 mlp:raw          dc=0.115  flat=0.13  acc=1.000  0.3s
+N=   80 mlp:bin40        dc=0.1325  flat=0.13  acc=1.000  0.3s
+N=  100 mlp:raw          dc=0.125  flat=0.12  acc=1.000  0.4s
+N=  100 mlp:bin40        dc=0.125  flat=0.12  acc=1.000  0.3s
+N=  120 mlp:raw          dc=0.135  flat=0.1075  acc=1.000  0.4s
+N=  120 mlp:bin40        dc=0.1175  flat=0.1075  acc=1.000  0.3s
+N=  150 mlp:raw          dc=0.09  flat=0.095  acc=1.000  0.4s
+N=  150 mlp:bin40        dc=0.115  flat=0.095  acc=1.000  0.3s
+N=  200 mlp:raw          dc=0.095  flat=0.0825  acc=1.000  0.4s
+N=  200 mlp:bin40        dc=0.1025  flat=0.0825  acc=1.000  0.3s
+N=  250 mlp:raw          dc=0.1025  flat=0.075  acc=1.000  0.5s
+N=  250 mlp:bin40        dc=0.0925  flat=0.075  acc=1.000  0.3s
+N=  300 mlp:raw          dc=0.095  flat=0.0675  acc=1.000  0.5s
+N=  300 mlp:bin40        dc=0.0875  flat=0.0675  acc=1.000  0.3s
+N=  400 mlp:raw          dc=0.09  flat=0.0575  acc=1.000  0.6s
+N=  400 mlp:bin40        dc=0.085  flat=0.0575  acc=1.000  0.3s
+N=  500 mlp:raw          dc=0.065  flat=0.0525  acc=1.000  0.7s
+N=  500 mlp:bin40        dc=0.08  flat=0.0525  acc=1.000  0.4s
+N=  600 mlp:raw          dc=0.0975  flat=0.0475  acc=1.000  0.8s
+N=  600 mlp:bin40        dc=0.075  flat=0.0475  acc=1.000  0.4s
+N=  800 mlp:raw          dc=0.09  flat=0.0425  acc=1.000  0.9s
+N=  800 mlp:bin40        dc=0.07  flat=0.0425  acc=1.000  0.4s
+N= 1000 mlp:raw          dc=0.1  flat=0.0375  acc=1.000  1.7s
+N= 1000 mlp:bin40        dc=0.0675  flat=0.0375  acc=1.000  0.6s
+{
+ "mlp:raw": {
+  "alpha_all": [
+   0.178,
+   0.033
+  ],
+  "alpha_tf>=75": [
+   0.131,
+   0.057
+  ],
+  "n_sizes": 16
+ },
+ "mlp:bin40": {
+  "alpha_all": [
+   0.272,
+   0.008
+  ],
+  "alpha_tf>=75": [
+   0.274,
+   0.009
+  ],
+  "n_sizes": 16
+ },
+ "flatness": {
+  "alpha_all": [
+   0.497,
+   0.005
+  ],
+  "alpha_tf>=75": [
+   0.496,
+   0.005
+  ]
+ }
+}

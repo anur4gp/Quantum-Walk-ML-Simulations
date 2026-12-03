@@ -1,0 +1,2 @@
+narrowdeloc:bin40:alpha0.1 {'alpha_per_seed': [0.379, 0.382, 0.376], 'alpha_ensemble': [np.float64(0.381), np.float64(0.01)], 'alpha_ensemble_tf75': [np.float64(0.414), np.float64(0.004)], 'rel_seed_spread': 0.005, 'saturated': 0.866, 'max_iter_hits': 0} 97s
+lowloc:bin40:alpha0.1 {'alpha_per_seed': [0.341, 0.337, 0.33], 'alpha_ensemble': [np.float64(0.334), np.float64(0.012)], 'alpha_ensemble_tf75': [np.float64(0.363), np.float64(0.007)], 'rel_seed_spread': 0.007, 'saturated': 0.873, 'max_iter_hits': 0} 97s
