@@ -10,6 +10,17 @@ Newest session at the top.
 
 ---
 
+## 2026-12-07 — CNN benchmark
+
+`diagnostics/2026-12-07_cnn/README.md`. Paper A's CNN recipe (no L2, 10 epochs) gives α = 0.14
+(Δθ_c nearly flat in N). Adding L2 (0.01 or 0.1) gives **α = 0.36–0.37**, seed spread < 1 %,
+window choices 0.36–0.40 (Paper A CNN 0.39 ± 0.07). Fixed conv widths used for all sizes because
+Paper A's 2N-filter widths cost ~3 h per fit at N = 1000; checked equal up to N = 300. All three
+fixed classifiers now agree (Δθ_c at N = 1000: 0.055 / 0.055 / 0.053). Figure:
+`c3_critical_walks_svm_mlp_cnn.png`.
+
+---
+
 ## 2026-12-02 — fixes tested: exact SVM, regularised MLP
 
 Details: `diagnostics/2026-12-02_solutions/README.md`, figure `e4_summary.png`.

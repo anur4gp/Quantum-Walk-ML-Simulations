@@ -1,0 +1,9 @@
+paperA:prod:l20 N=30 rs=0 dc=0.155 interp=0.1527981789292885 acc=1.000 sat=0.90 fit=10s params=8237
+paperA:prod:l20 N=40 rs=0 dc=0.14 interp=0.1397943621916261 acc=1.000 sat=0.91 fit=3s params=14432
+paperA:prod:l20 N=50 rs=0 dc=0.1725 interp=0.17042147238444152 acc=1.000 sat=0.90 fit=4s params=22607
+paperA:prod:l20 N=60 rs=0 dc=0.1625 interp=0.16104268862906032 acc=1.000 sat=0.94 fit=5s params=32297
+paperA:prod:l20 N=80 rs=0 dc=0.1675 interp=0.1668583150480845 acc=1.000 sat=0.95 fit=11s params=57262
+paperA:prod:l20 N=100 rs=0 dc=0.1525 interp=0.15179789205716313 acc=1.000 sat=0.97 fit=23s params=89327
+paperA:prod:l20 N=120 rs=0 dc=0.1575 interp=0.15678160217852682 acc=1.000 sat=0.97 fit=35s params=128492
+paperA:prod:l20 N=150 rs=0 dc=0.1375 interp=0.1359514269149734 acc=1.000 sat=0.99 fit=66s params=200957
+paperA:prod:l20 N=200 rs=0 dc=0.1175 interp=0.11736745404361647 acc=1.000 sat=0.99 fit=133s params=356152

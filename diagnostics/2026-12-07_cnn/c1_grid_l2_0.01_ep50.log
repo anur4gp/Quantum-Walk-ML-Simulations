@@ -1,0 +1,16 @@
+fixed64:prod:l20.01:ep50 N=30 rs=0 dc=0.175 interp=0.17492210905180985 acc=1.000 sat=0.66 fit=16s params=7158
+fixed64:prod:l20.01:ep50 N=40 rs=0 dc=0.175 interp=0.17276378065213865 acc=1.000 sat=0.69 fit=10s params=7358
+fixed64:prod:l20.01:ep50 N=50 rs=0 dc=0.17 interp=0.16811016668715856 acc=1.000 sat=0.71 fit=11s params=7558
+fixed64:prod:l20.01:ep50 N=60 rs=0 dc=0.1625 interp=0.16022030039611038 acc=1.000 sat=0.75 fit=12s params=7758
+fixed64:prod:l20.01:ep50 N=80 rs=0 dc=0.145 interp=0.1444788620750771 acc=1.000 sat=0.75 fit=16s params=8158
+fixed64:prod:l20.01:ep50 N=100 rs=0 dc=0.125 interp=0.12381575551687952 acc=1.000 sat=0.79 fit=18s params=8558
+fixed64:prod:l20.01:ep50 N=120 rs=0 dc=0.1225 interp=0.12224605157273669 acc=1.000 sat=0.78 fit=21s params=8958
+fixed64:prod:l20.01:ep50 N=150 rs=0 dc=0.115 interp=0.11281072258290967 acc=1.000 sat=0.81 fit=25s params=9558
+fixed64:prod:l20.01:ep50 N=200 rs=0 dc=0.1025 interp=0.10155964951145738 acc=1.000 sat=0.83 fit=39s params=10558
+fixed64:prod:l20.01:ep50 N=250 rs=0 dc=0.0925 interp=0.09072705101710109 acc=1.000 sat=0.85 fit=42s params=11558
+fixed64:prod:l20.01:ep50 N=300 rs=0 dc=0.0825 interp=0.0823966178165179 acc=1.000 sat=0.84 fit=48s params=12558
+fixed64:prod:l20.01:ep50 N=400 rs=0 dc=0.08 interp=0.07847651989161325 acc=1.000 sat=0.85 fit=64s params=14558
+fixed64:prod:l20.01:ep50 N=500 rs=0 dc=0.0725 interp=0.07034580771651083 acc=1.000 sat=0.86 fit=79s params=16558
+fixed64:prod:l20.01:ep50 N=600 rs=0 dc=0.0675 interp=0.06554616895443863 acc=1.000 sat=0.88 fit=101s params=18558
+fixed64:prod:l20.01:ep50 N=800 rs=0 dc=0.0575 interp=0.05740757201319613 acc=1.000 sat=0.89 fit=129s params=22558
+fixed64:prod:l20.01:ep50 N=1000 rs=0 dc=0.0575 interp=0.055552979808886946 acc=1.000 sat=0.86 fit=153s params=26558

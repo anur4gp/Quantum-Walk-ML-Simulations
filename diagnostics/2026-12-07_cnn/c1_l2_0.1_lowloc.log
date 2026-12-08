@@ -1,0 +1,16 @@
+fixed64:lowloc:l20.1 N=30 rs=0 dc=0.175 interp=0.17448055531471754 acc=0.997 sat=0.06 fit=10s params=7158
+fixed64:lowloc:l20.1 N=40 rs=0 dc=0.17 interp=0.16877677374615382 acc=1.000 sat=0.06 fit=3s params=7358
+fixed64:lowloc:l20.1 N=50 rs=0 dc=0.16 interp=0.15945351375466427 acc=1.000 sat=0.07 fit=3s params=7558
+fixed64:lowloc:l20.1 N=60 rs=0 dc=0.155 interp=0.15310787502333215 acc=1.000 sat=0.10 fit=4s params=7758
+fixed64:lowloc:l20.1 N=80 rs=0 dc=0.135 interp=0.13355242556737176 acc=1.000 sat=0.13 fit=4s params=8158
+fixed64:lowloc:l20.1 N=100 rs=0 dc=0.125 interp=0.12256230890936813 acc=1.000 sat=0.21 fit=4s params=8558
+fixed64:lowloc:l20.1 N=120 rs=0 dc=0.12 interp=0.11774038623284072 acc=1.000 sat=0.19 fit=5s params=8958
+fixed64:lowloc:l20.1 N=150 rs=0 dc=0.1125 interp=0.11087545800315012 acc=1.000 sat=0.17 fit=6s params=9558
+fixed64:lowloc:l20.1 N=200 rs=0 dc=0.095 interp=0.0942433191193433 acc=1.000 sat=0.25 fit=8s params=10558
+fixed64:lowloc:l20.1 N=250 rs=0 dc=0.0925 interp=0.09013795825640535 acc=1.000 sat=0.28 fit=9s params=11558
+fixed64:lowloc:l20.1 N=300 rs=0 dc=0.0825 interp=0.08094143168602917 acc=1.000 sat=0.37 fit=16s params=12558
+fixed64:lowloc:l20.1 N=400 rs=0 dc=0.0725 interp=0.07161346449612248 acc=1.000 sat=0.33 fit=20s params=14558
+fixed64:lowloc:l20.1 N=500 rs=0 dc=0.0675 interp=0.06620715296239586 acc=1.000 sat=0.36 fit=18s params=16558
+fixed64:lowloc:l20.1 N=600 rs=0 dc=0.0625 interp=0.06170853430878559 acc=1.000 sat=0.47 fit=21s params=18558
+fixed64:lowloc:l20.1 N=800 rs=0 dc=0.0575 interp=0.05559084897781095 acc=1.000 sat=0.40 fit=28s params=22558
+fixed64:lowloc:l20.1 N=1000 rs=0 dc=0.055 interp=0.0528054880714216 acc=1.000 sat=0.45 fit=36s params=26558
